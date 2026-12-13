@@ -1,5 +1,6 @@
 import type {APIRoute} from 'astro';
 import crypto from 'node:crypto';
+import {invoicePdf, maintenancePdf, agreementPdf} from '../../lib/pdf';
 import {load, save, hash, check, tele, ALLP} from '../../lib/db';
 export const prerender = false;
 const J = (d: any, s = 200) =>
@@ -42,7 +43,13 @@ export const ALL: APIRoute = async ({request, params, cookies, url}) => {
     const tok = crypto.randomBytes(24).toString('hex');
     db.sessions[tok] = u.id;
     await save(db);
-    cookies.set('sid', tok, {httpOnly: true, path: '/', sameSite: 'lax', maxAge: 604800});
+    cookies.set('sid', tok, {
+      httpOnly: true,
+      path: '/',
+      sameSite: 'lax',
+      maxAge: 604800,
+      secure: import.meta.env.PROD && process.env.INSECURE_COOKIES !== '1',
+    });
     return J(pub(u));
   }
   if (!me) return E('auth', 401);
@@ -155,6 +162,31 @@ export const ALL: APIRoute = async ({request, params, cookies, url}) => {
       await save(db);
       return J({ok: 1});
     }
+  }
+  if (a === 'pdf') {
+    const vehicle = own(url.searchParams.get('vehicle') || '');
+    if (!vehicle) return E('nf', 404);
+    const ctx = {
+      owner: db.users.find((u: any) => u.id === vehicle.owner),
+      vehicle,
+      services: db.services
+        .filter((s: any) => s.vehicle === vehicle.id)
+        .sort((x: any, y: any) => (x.date < y.date ? 1 : -1)),
+    };
+    const builders: Record<string, () => Promise<{name: string; bytes: Uint8Array}>> = {
+      invoice: () => invoicePdf({...ctx, period: url.searchParams.get('period') || 'all'}),
+      maintenance: () => maintenancePdf(ctx),
+      agreement: () => agreementPdf(ctx),
+    };
+    if (!builders[id]) return E('nf', 404);
+    const file = await builders[id]();
+    return new Response(file.bytes as unknown as BodyInit, {
+      headers: {
+        'content-type': 'application/pdf',
+        'content-disposition': `attachment; filename="${file.name}"`,
+        'cache-control': 'no-store',
+      },
+    });
   }
   if (a === 'layout') {
     if (m === 'GET') return J(me.layout ?? null);

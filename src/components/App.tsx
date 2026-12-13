@@ -7,6 +7,7 @@ import {Performance} from './Performance';
 import Drive from './Drive';
 import {Showroom} from './Showroom';
 import {Maintenance} from './Maintenance';
+import {Documents} from './Documents';
 import {Vehicles} from './Vehicles';
 import {Admin} from './Admin';
 export default function App() {
@@ -112,6 +113,7 @@ export default function App() {
       'performance',
       'drive',
       'maintenance',
+      'documents',
       'showroom',
       'vehicles',
       ...(me.role === 'admin' ? ['admin'] : []),
@@ -175,6 +177,7 @@ export default function App() {
         {tab === 'performance' && <Performance v={v} />}
         {tab === 'drive' && <Drive v={v} />}
         {tab === 'maintenance' && <Maintenance v={v} go={setTab} />}
+        {tab === 'documents' && <Documents v={v} />}
         {tab === 'showroom' && <Showroom v={v} me={me} reload={reload} />}
         {tab === 'vehicles' && (
           <Vehicles

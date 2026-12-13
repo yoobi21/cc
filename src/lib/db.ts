@@ -40,7 +40,7 @@ function seed() {
         id: 'u1',
         name: 'Ian Foundation Admin',
         email: 'admin@ian.foundation',
-        pw: hash('admin123'),
+        pw: hash(process.env.ADMIN_PASSWORD ?? 'admin123'),
         role: 'admin',
         perms: ALLP,
       },
@@ -48,7 +48,7 @@ function seed() {
         id: 'u2',
         name: 'Alexander Hartono',
         email: 'alexander@hartono.family',
-        pw: hash('demo1234'),
+        pw: hash(process.env.DEMO_PASSWORD ?? 'demo1234'),
         role: 'user',
         perms: ['vehicle:create', 'vehicle:edit', 'service:create'],
       },
@@ -113,7 +113,8 @@ const useFirestore = () =>
   Boolean(
     import.meta.env.FIREBASE_SERVICE_ACCOUNT ??
     process.env.FIREBASE_SERVICE_ACCOUNT ??
-    process.env.GOOGLE_APPLICATION_CREDENTIALS,
+    process.env.GOOGLE_APPLICATION_CREDENTIALS ??
+    process.env.K_SERVICE, // set automatically on Google Cloud Run, which authenticates by itself
   );
 
 let cache: any = null;
