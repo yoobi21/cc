@@ -1,7 +1,18 @@
-<h1>Convey Connects</h1>
+# Project Title
+
+Convey Connects - Connects vehicle into our heart
+
+## Description
+
 Website untuk pengguna kendaraan yang ingin melacak kendaraannya secara real time, performa, lokasi, juga perawatan sehingga pengguna tidak perlu mengecek komponen fisiknya untuk mengetahui masalah dari kendaraannya. 
-Memiliki fitur utama diantaranya:
-- Melacak performa kendaraan dari semua komponennya dengna integrasi IoT ESP32 yang dihubungkan dengan CAN-BUS
-- Virtual Test Drive untuk menghitung semua kegunaaan komponen yang terpakai saat melakukan test drive jika ingin berkunjung ke suatu tempat untuk mengetahui kendaraannya kuat atau tidak
-- Perawatan secara rutin, bisa dilakukan secara digital sehingga ada jadwalnya jadi pengguna kendaraan bisa membawa ke bengkel ian secara langsung
-- 3D Model Kendaraan sesuai jenis dan merknya
+* Memiliki fitur utama diantaranya: 
+    * Initial Release
+    * Melacak performa kendaraan dari semua komponennya dengna integrasi IoT ESP32 yang dihubungkan dengan CAN-BUS
+    * Virtual Test Drive untuk menghitung semua kegunaaan komponen yang terpakai saat melakukan test drive jika ingin berkunjung ke suatu tempat untuk mengetahui kendaraannya kuat atau tidak
+    * Perawatan secara rutin, bisa dilakukan secara digital sehingga ada jadwalnya jadi pengguna kendaraan bisa membawa ke bengkel ian secara langsung
+    * 3D Model Kendaraan sesuai jenis dan merknya 
+
+## Version History
+* 0.1
+    * Initial Release
+
