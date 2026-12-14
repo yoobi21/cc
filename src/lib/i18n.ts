@@ -3,6 +3,8 @@ const D: any = {
   en: {
     overview: 'Overview',
     performance: 'Performance',
+    dlfail: 'The PDF could not be created. Please try again.',
+    dlbusy: 'Creating PDF…',
     documents: 'Documents',
     doc_inv: 'Invoice',
     doc_inv_d: "An elegant invoice for this vehicle's paid services, with tax and payment terms.",
@@ -212,6 +214,8 @@ const D: any = {
   id: {
     overview: 'Ringkasan',
     performance: 'Performa',
+    dlfail: 'PDF gagal dibuat. Silakan coba lagi.',
+    dlbusy: 'Membuat PDF…',
     documents: 'Dokumen',
     doc_inv: 'Invoice',
     doc_inv_d:

@@ -1,0 +1,96 @@
+{
+ "users": [
+  {
+   "id": "u1",
+   "name": "Ian Foundation Admin",
+   "email": "admin@ian.foundation",
+   "pw": "a959cbc28b57e37e:d648d8c2ed9d8b0fd21763e3a9426cd51fc7eaed5530f9ae9392e437b8de36b3",
+   "role": "admin",
+   "perms": [
+    "vehicle:create",
+    "vehicle:edit",
+    "vehicle:delete",
+    "service:create"
+   ]
+  },
+  {
+   "id": "u2",
+   "name": "Alexander Hartono",
+   "email": "alexander@hartono.family",
+   "pw": "b8c70c93652d4560:cb9f45443270e275618cb966ab252f6d8ea2e677cc5cc69696a9b1ff7d3a5b2c",
+   "role": "user",
+   "perms": [
+    "vehicle:create",
+    "vehicle:edit",
+    "service:create"
+   ]
+  }
+ ],
+ "vehicles": [
+  {
+   "id": "v1",
+   "owner": "u2",
+   "name": "Porsche 911 Turbo S",
+   "year": 2025,
+   "plate": "B 911 IAN",
+   "vin": "WP0ZZZ99ZRS123456",
+   "odo": 23410,
+   "status": "active",
+   "h": [
+    96,
+    93,
+    90,
+    88,
+    92
+   ]
+  },
+  {
+   "id": "v2",
+   "owner": "u2",
+   "name": "Bentley Continental GT",
+   "year": 2024,
+   "plate": "B 1 CVY",
+   "vin": "SCBCE63W9RC654321",
+   "odo": 31880,
+   "status": "active",
+   "h": [
+    84,
+    90,
+    68,
+    72,
+    81
+   ]
+  },
+  {
+   "id": "e2c3b085",
+   "owner": "u1",
+   "name": "Honda Prelude",
+   "year": 2025,
+   "plate": "1982917391",
+   "vin": "24235252454252525",
+   "odo": 18000,
+   "status": "pending",
+   "h": [
+    95,
+    95,
+    95,
+    95,
+    95
+   ]
+  }
+ ],
+ "services": [
+  {
+   "id": "s1",
+   "vehicle": "v1",
+   "date": "2026-09-14",
+   "component": "Engine oil",
+   "odo": 21480,
+   "cost": 640,
+   "notes": "Full synthetic 0W-40"
+  }
+ ],
+ "sessions": {
+  "a91ac4dbf1af731537ddb9766b62e9b2b540f47fbab93cd6": "u2"
+ }
+}

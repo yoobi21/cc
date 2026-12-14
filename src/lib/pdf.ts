@@ -1,6 +1,4 @@
-// PDF documents (invoice, maintenance report, cooperation agreement), generated on the server with pdf-lib.
-import fs from 'node:fs';
-import path from 'node:path';
+// PDF documents (invoice, maintenance report, cooperation agreement), generated in the browser with pdf-lib.
 import {PDFDocument, PDFFont, PDFPage, StandardFonts, rgb} from 'pdf-lib';
 import {forecast} from './maintenance';
 
@@ -9,7 +7,6 @@ const COMPANY = 'Ian Foundation';
 const FOUNDER = {name: 'Ian Spencer', role: 'Founder, Ian Foundation'};
 const TAX_RATE = 0.11; // PPN
 const PAYMENT_TERM_DAYS = 14;
-const SIGNATURE_FILE = path.join(process.cwd(), 'signatures', 'ian-spencer.png');
 
 // ---------- Look & feel ----------
 const PAGE = {w: 595.28, h: 841.89};
@@ -501,7 +498,7 @@ const ARTICLES: [string, string][] = [
   ],
 ];
 
-export async function agreementPdf({owner, vehicle}: Ctx) {
+export async function agreementPdf({owner, vehicle, signature}: Ctx & {signature?: string}) {
   const now = new Date();
   const number = `PKS-${now.getFullYear()}-${vehicle.id.toUpperCase()}`;
   const d = await Doc.create('Perjanjian Kerja Sama', number);
@@ -555,8 +552,8 @@ export async function agreementPdf({owner, vehicle}: Ctx) {
   d.spaced('PIHAK KEDUA', right, top, {size: 7.5, gap: 2});
   d.text(COMPANY, left, top - 15, {font: d.serifB, size: 11});
   d.text('Pemilik kendaraan', right, top - 15, {font: d.serifB, size: 11});
-  if (fs.existsSync(SIGNATURE_FILE)) {
-    const img = await d.pdf.embedPng(fs.readFileSync(SIGNATURE_FILE));
+  if (signature) {
+    const img = await d.pdf.embedJpg(Uint8Array.from(atob(signature), (c) => c.charCodeAt(0)));
     const h = 78,
       w = (img.width / img.height) * h;
     d.page.drawImage(img, {x: left + 6, y: top - 28 - h, width: w, height: h});
