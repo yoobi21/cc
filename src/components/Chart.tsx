@@ -91,7 +91,7 @@ export function Chart({pts, k, title, color = '#CDB27A', dec = 0}: Props) {
               </g>
             );
           })}
-          {[0, 10, 20, values.length - 1].map((i) => (
+          {(width < 420 ? [0, 14, values.length - 1] : [0, 10, 20, values.length - 1]).map((i) => (
             <text
               key={i}
               x={X(i)}

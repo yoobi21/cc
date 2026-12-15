@@ -3,6 +3,8 @@ const D: any = {
   en: {
     overview: 'Overview',
     performance: 'Performance',
+    menu: 'Menu',
+    close: 'Close',
     dlfail: 'The PDF could not be created. Please try again.',
     dlbusy: 'Creating PDF…',
     documents: 'Documents',
@@ -214,6 +216,8 @@ const D: any = {
   id: {
     overview: 'Ringkasan',
     performance: 'Performa',
+    menu: 'Menu',
+    close: 'Tutup',
     dlfail: 'PDF gagal dibuat. Silakan coba lagi.',
     dlbusy: 'Membuat PDF…',
     documents: 'Dokumen',

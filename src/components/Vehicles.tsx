@@ -50,7 +50,7 @@ export function Vehicles({me, vs, reload, toast, users, cur, setCur}: any) {
           </button>
         )}
       </div>
-      <div className="glass sc">
+      <div className="glass sc hide-phone">
         <table>
           <thead>
             <tr>
@@ -108,6 +108,66 @@ export function Vehicles({me, vs, reload, toast, users, cur, setCur}: any) {
             ))}
           </tbody>
         </table>
+        {!vs.length && <p className="mu">{t('none')}</p>}
+      </div>
+      {/* Phone: the table is replaced by cards so that status and actions stay visible */}
+      <div className="vcards only-phone">
+        {vs.map((x: any, i: number) => (
+          <div
+            key={x.id}
+            className="glass vcard"
+            style={{borderColor: i === cur ? 'var(--gd)' : undefined}}
+            onClick={() => setCur(i)}
+          >
+            <div className="row">
+              <strong>{x.name}</strong>
+              <span className={'pill ' + (x.status === 'active' ? 'ok' : 'wn')}>{t(x.status)}</span>
+            </div>
+            <div className="mu">
+              {x.year} · {x.odo.toLocaleString()} km
+            </div>
+            <div className="vcard-facts">
+              <div>
+                <span className="cap">{t('plate')}</span>
+                <div>{x.plate}</div>
+              </div>
+              <div>
+                <span className="cap">VIN</span>
+                <div className="mu">{x.vin}</div>
+              </div>
+              {adm && (
+                <div>
+                  <span className="cap">{t('owner')}</span>
+                  <div>{x.ownerName}</div>
+                </div>
+              )}
+            </div>
+            <div className="row" style={{justifyContent: 'flex-start'}}>
+              {can('vehicle:edit') && (
+                <button
+                  className="btn g"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setF({...x});
+                  }}
+                >
+                  {t('edit')}
+                </button>
+              )}
+              {can('vehicle:delete') && (
+                <button
+                  className="btn g d"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    confirm(t('confirm')) && run(() => api('vehicles/' + x.id, 'DELETE'));
+                  }}
+                >
+                  {t('del')}
+                </button>
+              )}
+            </div>
+          </div>
+        ))}
         {!vs.length && <p className="mu">{t('none')}</p>}
       </div>
       {v && (

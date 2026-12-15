@@ -21,7 +21,7 @@ export const Ring = ({s}: {s: number}) => {
         y="100"
         textAnchor="middle"
         fill="var(--tx)"
-        fontFamily="Cormorant Garamond,serif"
+        style={{fontFamily: 'var(--font-display)'}}
         fontSize="50"
       >
         {s}

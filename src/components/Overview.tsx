@@ -34,6 +34,32 @@ const DEFAULT_LAYOUT: Layout[] = [
   {i: 'alerts', x: 5, y: 21, w: 5, h: 8, minW: 3, minH: 4},
 ];
 
+// Tablet (6 columns) and phone (2 columns) layouts. They are fixed: dragging is only offered on large screens.
+const LAYOUT_MD: Layout[] = [
+  {i: 'showcase', x: 0, y: 0, w: 6, h: 10},
+  {i: 'hero', x: 0, y: 10, w: 6, h: 6},
+  {i: 'reminder', x: 0, y: 16, w: 6, h: 5},
+  {i: 'bat', x: 0, y: 21, w: 2, h: 4},
+  {i: 'cool', x: 2, y: 21, w: 2, h: 4},
+  {i: 'tire', x: 4, y: 21, w: 2, h: 4},
+  {i: 'brake', x: 0, y: 25, w: 3, h: 4},
+  {i: 'oil', x: 3, y: 25, w: 3, h: 4},
+  {i: 'map', x: 0, y: 29, w: 3, h: 8},
+  {i: 'alerts', x: 3, y: 29, w: 3, h: 8},
+];
+const LAYOUT_XS: Layout[] = [
+  {i: 'showcase', x: 0, y: 0, w: 2, h: 9},
+  {i: 'hero', x: 0, y: 9, w: 2, h: 9},
+  {i: 'reminder', x: 0, y: 18, w: 2, h: 6},
+  {i: 'bat', x: 0, y: 24, w: 1, h: 4},
+  {i: 'cool', x: 1, y: 24, w: 1, h: 4},
+  {i: 'tire', x: 0, y: 28, w: 1, h: 4},
+  {i: 'brake', x: 1, y: 28, w: 1, h: 4},
+  {i: 'oil', x: 0, y: 32, w: 2, h: 4},
+  {i: 'map', x: 0, y: 36, w: 2, h: 7},
+  {i: 'alerts', x: 0, y: 43, w: 2, h: 6},
+];
+
 // Component order matches the `h` (health) array stored on each vehicle.
 const COMPONENTS = [
   {key: 'bat', unit: 'V', decimals: 2},
@@ -156,7 +182,7 @@ export function Overview({v, go}: any) {
         )}
         <div style={{position: 'absolute', left: 20, top: 16, pointerEvents: 'none'}}>
           <div className="cap gd">{t('showroom')}</div>
-          <h2 style={{fontSize: 36}}>{v.name}</h2>
+          <h2 className="display-lg">{v.name}</h2>
           <span className="mu">
             {v.plate} · {v.year}
           </span>
@@ -175,11 +201,11 @@ export function Overview({v, go}: any) {
       {padding: 10},
     ),
     hero: card(
-      <div className="row" style={{gap: 30, justifyContent: 'flex-start'}}>
+      <div className="row hero-row" style={{gap: 30, justifyContent: 'flex-start'}}>
         <Ring s={total} />
         <div>
           <div className="cap">{t('health')}</div>
-          <h2 style={{fontSize: 46}}>{t(label(total))}</h2>
+          <h2 className="display-xl">{t(label(total))}</h2>
           <p className="mu">
             {v.plate} · {v.odo.toLocaleString()} km
           </p>
@@ -260,7 +286,7 @@ export function Overview({v, go}: any) {
         </div>
         <div className="big" style={{margin: '8px 0'}}>
           {value != null ? (+value).toFixed(c.decimals) : '—'}{' '}
-          <small className="mu" style={{fontSize: 13, fontFamily: 'Inter'}}>
+          <small className="mu" style={{fontSize: 13, fontFamily: 'var(--font-body)'}}>
             {c.unit}
           </small>
         </div>
@@ -271,12 +297,9 @@ export function Overview({v, go}: any) {
     );
   });
 
-  // On narrow screens the widgets simply stack in one column.
-  const stacked = layout.map((l, i) => ({...l, x: 0, w: 2, y: i * 10}));
-
   return (
     <>
-      <div className="row" style={{justifyContent: 'flex-end', marginBottom: 14, gap: 8}}>
+      <div className="row layout-tools" style={{justifyContent: 'flex-end', marginBottom: 14, gap: 8}}>
         {editing ? (
           <>
             <button className="btn g d" onClick={reset}>
@@ -295,9 +318,9 @@ export function Overview({v, go}: any) {
       {editing && <p className="mu edit-hint">{t('edithint')}</p>}
       <div className={editing ? 'editing' : ''}>
         <Grid
-          layouts={{lg: layout, xs: stacked}}
-          breakpoints={{lg: 900, xs: 0}}
-          cols={{lg: 10, xs: 2}}
+          layouts={{lg: layout, md: LAYOUT_MD, xs: LAYOUT_XS}}
+          breakpoints={{lg: 900, md: 560, xs: 0}}
+          cols={{lg: 10, md: 6, xs: 2}}
           rowHeight={30}
           margin={[18, 18]}
           containerPadding={[0, 0]}

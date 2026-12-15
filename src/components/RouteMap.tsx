@@ -116,7 +116,7 @@ export function RouteMap({start, end, route, onPick}: Props) {
         <span className="mu">{t('gpick')}</span>
         <form
           className="row"
-          style={{gap: 8, flexWrap: 'nowrap'}}
+          style={{gap: 8, width: '100%'}}
           onSubmit={(e) => {
             e.preventDefault();
             search();
@@ -126,7 +126,7 @@ export function RouteMap({start, end, route, onPick}: Props) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('gsearch')}
-            style={{minWidth: 220}}
+            style={{flex: 1, minWidth: 160}}
           />
           <button className="btn g">{t('gsearch')}</button>
         </form>

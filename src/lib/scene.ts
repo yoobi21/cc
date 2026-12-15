@@ -14,8 +14,6 @@ export type SceneState = {
 
 const CAM = 120; // camera constant: a row at distance z sits CAM / z pixels below the horizon
 const ROAD = 130; // half road width at scale 1
-const GOLD = '#CDB27A';
-const MUTED = '#8B8F99';
 
 export const makeTraffic = (): Car[] =>
   Array.from({length: 9}, (_, i) => ({lane: [-1, 0, 1][i % 3], z: 2 + i * 1.4, v: 55 + ((i * 37) % 40)}));
@@ -68,6 +66,13 @@ function drawCar(
 }
 
 export function drawScene(ctx: CanvasRenderingContext2D, W: number, H: number, s: SceneState) {
+  // Accent colour and fonts follow the design tokens in src/styles/global.css.
+  const css = (name: string, fallback: string) =>
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+  const GOLD = css('--gd', '#CDB27A');
+  const MUTED = css('--mu', '#8B8F99');
+  const DISPLAY = css('--font-display', 'Georgia, serif');
+  const BODY = css('--font-body', 'sans-serif');
   // Uphill pushes the horizon down (camera tilts up); downhill lifts it.
   const horizon = H * 0.34 + s.grade * 7;
   // Sideways shift of the road at distance z, softly limited so far-away bends don't sweep off the screen.
@@ -155,18 +160,18 @@ export function drawScene(ctx: CanvasRenderingContext2D, W: number, H: number, s
 
   // HUD
   ctx.fillStyle = '#f2eee6';
-  ctx.font = '500 44px "Cormorant Garamond", Georgia, serif';
+  ctx.font = `500 44px ${DISPLAY}`;
   ctx.fillText(String(Math.round(s.speed)), 24, 54);
-  ctx.font = '12px Inter, sans-serif';
+  ctx.font = `12px ${BODY}`;
   ctx.fillStyle = MUTED;
   ctx.fillText('KM/H', 26, 74);
   const slope = s.grade >= 0 ? '▲' : '▼';
   ctx.textAlign = 'right';
   ctx.fillStyle = Math.abs(s.grade) > 6 ? '#E0B65C' : GOLD;
-  ctx.font = '500 22px Inter, sans-serif';
+  ctx.font = `500 22px ${BODY}`;
   ctx.fillText(`${slope} ${Math.abs(s.grade).toFixed(1)}%`, W - 24, 44);
   ctx.fillStyle = MUTED;
-  ctx.font = '12px Inter, sans-serif';
+  ctx.font = `12px ${BODY}`;
   ctx.fillText(`${Math.round(s.elevation)} m · ${s.remainingKm.toFixed(1)} km`, W - 24, 66);
   ctx.textAlign = 'left';
 }

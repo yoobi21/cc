@@ -38,7 +38,7 @@ export function Performance({v}: any) {
   return (
     <>
       <p className="mu">{t('last')}</p>
-      <div className="grid" style={{marginBottom: 18}}>
+      <div className="grid compact" style={{marginBottom: 18}}>
         {[
           [t('avgspeed'), avg(speed).toFixed(0) + ' km/h'],
           [t('maxrpm'), Math.max(...rpm).toFixed(0)],

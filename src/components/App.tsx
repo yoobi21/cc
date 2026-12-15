@@ -8,6 +8,7 @@ import Drive from './Drive';
 import {Showroom} from './Showroom';
 import {Maintenance} from './Maintenance';
 import {Documents} from './Documents';
+import {Logo} from './Logo';
 import {Vehicles} from './Vehicles';
 import {Admin} from './Admin';
 export default function App() {
@@ -23,6 +24,12 @@ export default function App() {
     [fm, setFm] = useState<any>({email: 'alexander@hartono.family', password: 'demo1234'}),
     [th, setTh] = useState('dark');
   i18n.lang = lang;
+  const [menu, setMenu] = useState(false); // slide-in navigation on tablet and phone
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const toast = (m: string) => {
     setMsg(m);
     setTimeout(() => setMsg(''), 2800);
@@ -72,7 +79,7 @@ export default function App() {
           }}
         >
           <div className="row">
-            <span className="cap gd">CONVEY CONNECTS</span>
+            <Logo />
             {Lang}
           </div>
           <h1 style={{margin: '14px 0'}}>{t(mode === 'login' ? 'signin' : 'register')}</h1>
@@ -121,12 +128,31 @@ export default function App() {
     v = vs[cur];
   return (
     <div className="layout">
-      <aside>
-        <div className="cap gd" style={{margin: '0 0 20px 8px'}}>
-          CONVEY CONNECTS
+      <header className="topbar">
+        <button className="icon-btn" aria-label={t('menu')} onClick={() => setMenu(true)}>
+          ☰
+        </button>
+        <Logo />
+        <span style={{width: 42}} />
+      </header>
+      {menu && <div className="scrim" onClick={() => setMenu(false)} />}
+      <aside className={menu ? 'open' : ''}>
+        <div className="row" style={{margin: '0 0 22px 4px', flexWrap: 'nowrap'}}>
+          <Logo />
+          <button className="icon-btn drawer-close" aria-label={t('close')} onClick={() => setMenu(false)}>
+            ✕
+          </button>
         </div>
         {tabs.map((name) => (
-          <button key={name} className={'nv ' + (tab === name ? 'on' : '')} onClick={() => setTab(name)}>
+          <button
+            key={name}
+            data-tab={name}
+            className={'nv ' + (tab === name ? 'on' : '')}
+            onClick={() => {
+              setTab(name);
+              setMenu(false);
+            }}
+          >
             {t(name)}
           </button>
         ))}
@@ -156,11 +182,11 @@ export default function App() {
         </div>
       </aside>
       <main>
-        <div className="row" style={{marginBottom: 24}}>
+        <div className="page-head">
           <h1>{t(tab)}</h1>
           {tab !== 'admin' && vs.length > 0 && (
             <select
-              style={{width: 'auto', minWidth: 240}}
+              className="vehicle-select"
               aria-label="Vehicle"
               value={cur}
               onChange={(e) => setCur(+e.target.value)}

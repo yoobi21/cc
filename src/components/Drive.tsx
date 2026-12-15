@@ -91,7 +91,7 @@ export default function Drive({v}: any) {
   const [summary, setSummary] = useState<any>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const size = useRef({w: 900, h: 460});
+  const size = useRef({w: 900, h: 460, s: 1});
   const isRunning = useRef(false);
   const raf = useRef(0);
 
@@ -112,8 +112,9 @@ export default function Drive({v}: any) {
     const ctx = canvas.current?.getContext('2d');
     if (!ctx) return;
     const dpr = window.devicePixelRatio || 1;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawScene(ctx, size.current.w, size.current.h, state);
+    const {w, h, s} = size.current;
+    ctx.setTransform(dpr * s, 0, 0, dpr * s, 0, 0);
+    drawScene(ctx, w / s, h / s, state);
   };
 
   // The canvas fills the available width and keeps a sensible aspect ratio.
@@ -123,9 +124,10 @@ export default function Drive({v}: any) {
     if (!box || !c || !route) return;
     const fit = () => {
       const w = Math.round(box.clientWidth);
-      const h = clamp(Math.round(w * 0.46), 340, 680);
+      const scale = clamp(w / 800, 0.55, 1); // narrow screens draw the same scene, scaled down
+      const h = clamp(Math.round(w * (w < 640 ? 0.85 : 0.46)), 260, 680);
       const dpr = window.devicePixelRatio || 1;
-      size.current = {w, h};
+      size.current = {w, h, s: scale};
       c.width = w * dpr;
       c.height = h * dpr;
       c.style.height = h + 'px';
@@ -314,7 +316,7 @@ export default function Drive({v}: any) {
 
       {route && (
         <>
-          <div className="grid" style={{marginTop: 18}}>
+          <div className="grid compact" style={{marginTop: 18}}>
             <Stat label={t('dist')} value={route.km.toFixed(1) + ' km'} />
             <Stat label={t('ascent')} value={'▲ ' + Math.round(route.ascent) + ' m'} />
             <Stat label={t('descent')} value={'▼ ' + Math.round(route.descent) + ' m'} />
@@ -337,7 +339,7 @@ export default function Drive({v}: any) {
                 {running ? Math.round(progress * 100) + '%' : summary ? t('again') : t('start')}
               </button>
             </div>
-            <div className="grid" style={{marginTop: 14}}>
+            <div className="grid compact" style={{marginTop: 14}}>
               <Stat label={t('d_speed')} value={live ? live.speed.toFixed(0) + ' km/h' : '—'} />
               <Stat label={t('grade')} value={live ? live.grade.toFixed(1) + '%' : '—'} />
               <Stat label={t('d_load')} value={live ? live.load.toFixed(0) + '%' : '—'} />
@@ -353,7 +355,7 @@ export default function Drive({v}: any) {
           <div className="cap gd">{t('dsum')}</div>
           <h2>{s.issues.length ? t('issues') : t('noissue')}</h2>
           <p className="mu">{t('s_note')}</p>
-          <div className="grid" style={{marginTop: 14}}>
+          <div className="grid compact" style={{marginTop: 14}}>
             <Stat
               label={t('s_fuel')}
               value={s.fuel.toFixed(1) + ' L'}

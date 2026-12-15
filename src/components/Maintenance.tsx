@@ -56,7 +56,7 @@ export function Maintenance({v, go}: any) {
             </div>
             <div className="big" style={{margin: '8px 0'}}>
               {i.remainingKm.toLocaleString()}{' '}
-              <small className="mu" style={{fontSize: 13, fontFamily: 'Inter'}}>
+              <small className="mu" style={{fontSize: 13, fontFamily: 'var(--font-body)'}}>
                 km
               </small>
             </div>
