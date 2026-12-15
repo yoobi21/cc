@@ -15,3 +15,4 @@ Website untuk pengguna kendaraan yang ingin melacak kendaraannya secara real tim
 * 0.1
     * Initial Release
 
+Project live on https://cc.conveyconnects.workers.dev/
