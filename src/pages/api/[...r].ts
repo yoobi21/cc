@@ -1,6 +1,7 @@
 import type {APIRoute} from 'astro';
-import {setEnv} from '../../lib/env';
-import {ALLP, check, hash, invalidate, load, save, tele} from '../../lib/db';
+import {getEnv, setEnv} from '../../lib/env';
+import {firestoreEnabled} from '../../lib/firestore';
+import {ALLP, check, hash, invalidate, load, save, storeStatus, tele} from '../../lib/db';
 import {IAN_SIGNATURE} from '../../lib/signature';
 
 export const prerender = false;
@@ -18,8 +19,16 @@ const randomVin = () =>
   Array.from(crypto.getRandomValues(new Uint8Array(17)), (b) => VIN_CHARS[b % VIN_CHARS.length]).join('');
 const publicUser = (u: any) => ({id: u.id, name: u.name, email: u.email, role: u.role, perms: u.perms});
 
-export const ALL: APIRoute = async ({request, params, cookies, url, locals}) => {
+const handle = async ({
+  request,
+  params,
+  cookies,
+  url,
+  locals,
+}: Parameters<APIRoute>[0]): Promise<Response> => {
   setEnv((locals as any).runtime?.env); // Cloudflare bindings (secrets) for this request
+  // Never fall back silently to temporary memory: data would "disappear" between requests.
+  if (!firestoreEnabled() && getEnv('DEMO_MEMORY_DB') !== '1') return fail('nodb', 503);
   const [area, id] = (params.r || '').split('/');
   const method = request.method;
   const body: any = method === 'GET' || method === 'DELETE' ? {} : await request.json().catch(() => ({}));
@@ -98,6 +107,12 @@ export const ALL: APIRoute = async ({request, params, cookies, url, locals}) => 
   const own = (vehicleId: string) =>
     db.vehicles.find((v: any) => v.id === vehicleId && (isAdmin || v.owner === me.id));
 
+  // Admin lists must be current: skip the short-lived cache.
+  if (isAdmin && method === 'GET' && (area === 'users' || area === 'vehicles')) {
+    invalidate();
+    db = await load(token);
+  }
+
   // ---------- Vehicles ----------
   if (area === 'vehicles') {
     if (method === 'GET') {
@@ -163,6 +178,42 @@ export const ALL: APIRoute = async ({request, params, cookies, url, locals}) => 
       await save(db);
       return json(v);
     }
+  }
+
+  // ---------- Own account ----------
+  if (area === 'profile') {
+    if (method === 'GET') return json(publicUser(me));
+    if (method === 'PUT') {
+      const name = String(body.name || '')
+        .trim()
+        .slice(0, 80);
+      if (!name) return fail('bad');
+      me.name = name;
+      await save(db);
+      return json(publicUser(me));
+    }
+    if (method === 'DELETE') {
+      if (isAdmin) return fail('perm', 403); // never remove an admin account by accident
+      const mine = db.vehicles.filter((v: any) => v.owner === me.id).map((v: any) => v.id);
+      db.users = db.users.filter((u: any) => u !== me);
+      db.vehicles = db.vehicles.filter((v: any) => v.owner !== me.id);
+      db.services = db.services.filter((s: any) => !mine.includes(s.vehicle));
+      delete db.sessions[token || ''];
+      await save(db);
+      cookies.delete('sid', {path: '/'});
+      return json({ok: 1});
+    }
+  }
+  if (area === 'password' && method === 'POST') {
+    if ((body.next || '').length < 8) return fail('bad');
+    if (!(await check(body.current || '', me.pw))) return fail('badpw');
+    me.pw = await hash(body.next);
+    await save(db);
+    return json({ok: 1});
+  }
+  if (area === 'status') {
+    if (!isAdmin) return fail('perm', 403);
+    return json(await storeStatus());
   }
 
   // ---------- Telemetry ----------
@@ -280,4 +331,13 @@ export const ALL: APIRoute = async ({request, params, cookies, url, locals}) => 
   }
 
   return fail('nf', 404);
+};
+
+export const ALL: APIRoute = async (context) => {
+  try {
+    return await handle(context);
+  } catch (e) {
+    console.error(e); // visible with `wrangler tail`
+    return fail('server', 500);
+  }
 };

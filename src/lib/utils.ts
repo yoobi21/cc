@@ -6,8 +6,8 @@ export const api = (p: string, m = 'GET', b?: any) =>
     headers: {'content-type': 'application/json'},
     body: b ? JSON.stringify(b) : undefined,
   }).then(async (r) => {
-    const j = await r.json();
-    if (!r.ok) throw j.error;
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw j.error ?? 'server';
     return j;
   });
 export const statusOf = (h: number) =>

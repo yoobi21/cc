@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local development with `npm run dev` / `npm run preview`.
+# Firebase service-account JSON on ONE line (Firebase console > Project settings > Service accounts > Generate key).
+FIREBASE_SERVICE_ACCOUNT={"type":"service_account","project_id":"...","private_key":"...","client_email":"..."}
+# Optional: passwords used the first time the database is filled with demo data.
+# ADMIN_PASSWORD=
+# DEMO_PASSWORD=

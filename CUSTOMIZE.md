@@ -50,3 +50,10 @@ and `npm run deploy` to publish.
 - Default language: the `lang` state in `src/components/App.tsx`.
 - Company name, founder, tax rate, payment term for documents: top of `src/lib/pdf.ts`.
 - Demo accounts and sample data: `src/lib/db.ts` → `seed()` (only used when the database is empty).
+
+## Sidebar and account page
+- Menu groups and order: `src/components/App.tsx` → `const NAV = [[...], [...]]` (each inner list is one group with a divider).
+- Menu icons: `src/components/icons.tsx` (one entry per menu name).
+- Sidebar look (width, spacing, collapsed icon rail, avatar): `src/styles/global.css`, rules from `aside {` to `.seg button.on`.
+- Account page: `src/components/Profile.tsx`; its text is in `src/lib/i18n.ts`.
+- Admin database status card: `src/components/DbStatus.tsx`.

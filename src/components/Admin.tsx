@@ -1,5 +1,6 @@
 import {api, PERMS} from '../lib/utils';
 import {t} from '../lib/i18n';
+import {DbStatus} from './DbStatus';
 export function Admin({me, users, reload, toast}: any) {
   const up = async (u: any, b: any) => {
     try {
@@ -12,6 +13,7 @@ export function Admin({me, users, reload, toast}: any) {
   };
   return (
     <>
+      <DbStatus />
       <h2 style={{marginBottom: 14}}>{t('users')}</h2>
       <div className="glass sc">
         <table>

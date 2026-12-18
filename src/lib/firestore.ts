@@ -119,11 +119,16 @@ const decodeFields = (f: any) => Object.fromEntries(Object.entries(f).map(([k, x
 const toDoc = (d: any) => ({id: String(d.name).split('/').pop(), ...decodeFields(d.fields ?? {})});
 
 // ---------- Operations ----------
-async function request(a: Account, url: string, init: RequestInit = {}) {
+async function request(a: Account, url: string, init: RequestInit = {}, allow404 = false) {
   const res = await fetch(url, {
     ...init,
     headers: {authorization: `Bearer ${await accessToken(a)}`, 'content-type': 'application/json'},
   });
+  if (res.status === 404 && !allow404) {
+    throw new Error(
+      'Firestore database not found (404). Create it in Firebase console > Firestore Database (Native mode) and check the project_id of the key.',
+    );
+  }
   if (!res.ok && res.status !== 404) throw new Error(`Firestore ${res.status}: ${await res.text()}`);
   return res;
 }
@@ -138,7 +143,7 @@ export async function listDocs(col: string): Promise<any[]> {
       a,
       `${docsUrl(a)}/${col}?pageSize=300${page ? '&pageToken=' + encodeURIComponent(page) : ''}`,
     );
-    const json: any = res.status === 404 ? {} : await res.json();
+    const json: any = await res.json();
     out.push(...(json.documents ?? []).map(toDoc));
     page = json.nextPageToken ?? '';
   } while (page);
@@ -147,7 +152,7 @@ export async function listDocs(col: string): Promise<any[]> {
 
 export async function getDoc(col: string, id: string): Promise<any | null> {
   const a = account()!;
-  const res = await request(a, `${docsUrl(a)}/${col}/${encodeURIComponent(id)}`);
+  const res = await request(a, `${docsUrl(a)}/${col}/${encodeURIComponent(id)}`, {}, true); // 404 = no such document
   return res.status === 404 ? null : toDoc(await res.json());
 }
 
@@ -171,3 +176,12 @@ export async function commit(writes: Write[]) {
     });
   }
 }
+
+// Project id of the configured key (for the admin status card).
+export const projectId = () => {
+  try {
+    return account()?.project_id;
+  } catch {
+    return undefined;
+  }
+};

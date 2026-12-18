@@ -1,7 +1,7 @@
 // Data layer. The API works with one plain object ({users, vehicles, services, models, sessions});
 // this file loads it from Firestore (or from memory when no Firebase key is configured) and saves only what changed.
 import {getEnv} from './env';
-import {commit, firestoreEnabled, getDoc, listDocs, type Write} from './firestore';
+import {commit, firestoreEnabled, getDoc, listDocs, projectId, type Write} from './firestore';
 
 export const ALLP = ['vehicle:create', 'vehicle:edit', 'vehicle:delete', 'service:create'];
 const COLLECTIONS = ['users', 'vehicles', 'services', 'models'] as const;
@@ -117,7 +117,7 @@ async function seed() {
 // ---------- Storage back-ends ----------
 let memory: any = null; // used when FIREBASE_SERVICE_ACCOUNT is not set (local experiments only, lost on restart)
 let cache: {at: number; data: any} | null = null; // short-lived copy so busy polling doesn't re-read Firestore each time
-const CACHE_MS = 5000;
+const CACHE_MS = 3000;
 const snapshots = new WeakMap<object, any>(); // what each request loaded, to find out what it changed
 
 export const invalidate = () => (cache = null);
@@ -214,4 +214,21 @@ export function tele(v: any) {
     },
     series: Array.from({length: 30}, (_, i) => point(now - (29 - i) * 60)),
   };
+}
+
+// Tells an admin whether the database is really connected (shown in the admin panel).
+export async function storeStatus() {
+  if (!firestoreEnabled())
+    return {store: 'memory', ok: false, message: 'FIREBASE_SERVICE_ACCOUNT is not set.'};
+  try {
+    const users = await listDocs('users');
+    return {store: 'firestore', ok: true, project: projectId(), users: users.length};
+  } catch (e: any) {
+    return {
+      store: 'firestore',
+      ok: false,
+      project: projectId(),
+      message: String(e?.message ?? e).slice(0, 300),
+    };
+  }
 }

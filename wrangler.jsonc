@@ -1,8 +1,6 @@
 {
   "name": "convey-connects",
   "main": "dist/_worker.js/index.js",
-   "vars": {
-  },
   "compatibility_date": "2025-09-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {"binding": "ASSETS", "directory": "./dist"},
