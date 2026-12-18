@@ -75,6 +75,16 @@ button, input, select { font: inherit; color: inherit; }
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
+
+
+.linkgithub {
+  font-size: 10px;
+  color: rgba(95, 95, 95, 0.164);
+  margin-top: -10px;
+  margin-bottom: 10px;
+  display: block;
+}
+
 .btn { background: var(--gd); color: #14110a; border: 0; border-radius: 99px; padding: 9px 18px; font-weight: 500; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
 .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(205, 178, 122, 0.22); }
 .btn:disabled { opacity: 0.55; cursor: default; transform: none; box-shadow: none; }

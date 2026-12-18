@@ -65,7 +65,7 @@ async function seed() {
       {
         id: 'v1',
         owner: 'u2',
-        name: '(Demo)',
+        name: 'Toyota Calya (demo)',
         year: 2025,
         plate: 'B 911 IAN',
         vin: 'WP0ZZZ99ZRS123456',
@@ -77,7 +77,7 @@ async function seed() {
       {
         id: 'v2',
         owner: 'u2',
-        name: '(Demo)',
+        name: 'Honda Civic (demo)',
         year: 2024,
         plate: 'B 1 CVY',
         vin: 'SCBCE63W9RC654321',

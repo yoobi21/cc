@@ -121,8 +121,9 @@ export function Showroom({v, me, reload}: any) {
           }
         >
           <h2>{t('madd')}</h2>
-          <Field l={t('mname')} v={form.name} set={(x: string) => setForm({...form, name: x})} />
-          <Field l={t('murl')} v={form.url} set={(x: string) => setForm({...form, url: x})} type="url" />
+          <Field l={t('mname')} v={form.name} placeholder={t('AE86 TRUENO')} set={(x: string) => setForm({...form, name: x})} />
+          <Field l={t('murl')} v={form.url} placeholder={"https://raw.githubusercontent.com/yoobi21/3d-models-car/main/[MODEL_NAME].glb"} set={(x: string) => setForm({...form, url: x})} type="url" />
+          <text className="linkgithub">https://raw.githubusercontent.com/yoobi21/3d-models-car/main/[MODEL_NAME].glb</text>
         </Modal>
       )}
     </>

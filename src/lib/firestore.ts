@@ -6,10 +6,16 @@ type Account = {project_id: string; client_email: string; private_key: string};
 export type Write = {set?: {col: string; id: string; data: any}; del?: {col: string; id: string}};
 
 const account = (): Account | null => {
-  const raw = getEnv('FIREBASE_SERVICE_ACCOUNT');
-  return raw ? JSON.parse(raw) : null;
+  const val = getEnv('FIREBASE_SERVICE_ACCOUNT')?.trim();
+  if (!val) return null;
+
+  const raw = val.startsWith('{')
+    ? val
+    : new TextDecoder().decode(Uint8Array.from(atob(val), (c) => c.charCodeAt(0)));
+
+  return JSON.parse(raw);
 };
-export const firestoreEnabled = () => Boolean(getEnv('FIREBASE_SERVICE_ACCOUNT'));
+export const firestoreEnabled = () => Boolean(getEnv('FIREBASE_SERVICE_ACCOUNT')?.trim());
 
 const tokenUrl = () => getEnv('GOOGLE_TOKEN_URL') ?? 'https://oauth2.googleapis.com/token';
 const docsUrl = (a: Account) =>
