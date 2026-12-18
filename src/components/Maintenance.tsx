@@ -100,7 +100,7 @@ export function Maintenance({v, go}: any) {
                   {s.date} · {s.odo.toLocaleString()} km
                 </div>
               </div>
-              <span className="gd">${s.cost}</span>
+              <span className="gd">IDR{s.cost}</span>
             </div>
           ))}
         </div>

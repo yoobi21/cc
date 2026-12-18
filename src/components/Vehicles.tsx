@@ -205,7 +205,7 @@ export function Vehicles({me, vs, reload, toast, users, cur, setCur}: any) {
                       <div className="mu">{s.notes}</div>
                     </td>
                     <td>{s.odo.toLocaleString()} km</td>
-                    <td>${s.cost}</td>
+                    <td>IDR {s.cost.toLocaleString('id-ID')}</td>
                     <td>
                       {can('service:create') && (
                         <button

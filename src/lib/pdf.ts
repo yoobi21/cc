@@ -28,8 +28,8 @@ const safe = (s: string) =>
   String(s ?? '').replace(/[^\x20-\x7E\u00A0-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g, '?');
 const dateId = (d: Date | string) =>
   new Date(d).toLocaleDateString('id-ID', {day: '2-digit', month: 'long', year: 'numeric'});
-const usd = (n: number) =>
-  'USD ' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const idr = (n: number) =>
+  'IDR ' + n.toLocaleString('id-ID', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const NAMES: Record<string, string> = {
   oil: 'Oli mesin',
   brake: 'Kampas rem',
@@ -303,7 +303,7 @@ export async function invoicePdf({owner, vehicle, services, period}: Ctx & {peri
       s.date,
       `${s.component}${s.notes ? ' - ' + s.notes : ''}`,
       `${Number(s.odo).toLocaleString('id-ID')} km`,
-      usd(Number(s.cost)),
+      `IDR ${Number(s.cost).toLocaleString('id-ID')}`,
     ]),
     'Belum ada layanan berbayar pada periode ini.',
   );
@@ -316,12 +316,12 @@ export async function invoicePdf({owner, vehicle, services, period}: Ctx & {peri
     d.text(value, 330, d.y, {size: 10, font: bold ? d.sansB : d.sans, w: 217, align: 'right'});
     d.y -= 18;
   };
-  row('Subtotal', usd(subtotal));
-  row(`PPN ${Math.round(TAX_RATE * 100)}%`, usd(tax));
+  row('Subtotal', `IDR ${Number(subtotal).toLocaleString('id-ID')}`);
+  row(`PPN ${Math.round(TAX_RATE * 100)}%`, `IDR ${Number(tax).toLocaleString('id-ID')}`);
   d.rule(d.y + 8, 330, PAGE.w - M, C.gold, 0.8);
   d.y -= 8;
   d.text('TOTAL', 330, d.y, {font: d.serifB, size: 15});
-  d.text(usd(subtotal + tax), 330, d.y, {font: d.serifB, size: 15, color: C.gold, w: 217, align: 'right'});
+  d.text(`IDR ${Number(subtotal + tax).toLocaleString('id-ID')}`  , 330, d.y, {font: d.serifB, size: 15, color: C.gold, w: 217, align: 'right'});
   d.y -= 44;
 
   d.heading('Pembayaran');
@@ -447,7 +447,7 @@ export async function maintenancePdf({owner, vehicle, services}: Ctx) {
       s.date,
       `${s.component}${s.notes ? ' - ' + s.notes : ''}`,
       `${Number(s.odo).toLocaleString('id-ID')} km`,
-      usd(Number(s.cost)),
+      `IDR ${Number(s.cost).toLocaleString('id-ID')}`,
     ]),
     'Belum ada riwayat servis.',
   );

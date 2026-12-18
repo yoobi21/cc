@@ -299,21 +299,6 @@ export default function Drive({v}: any) {
         {same && <p className="cr">{t('samep')}</p>}
       </div>
 
-      {hasGoogle ? (
-        <RouteMap
-          start={custom.start ?? find(from)}
-          end={custom.end ?? find(to)}
-          route={route}
-          onPick={(kind, p) =>
-            setCustom((c) => ({...c, [kind]: {id: kind, name: kind === 'start' ? 'A' : 'B', ...p}}))
-          }
-        />
-      ) : (
-        <p className="mu" style={{marginTop: 12}}>
-          {t('gnokey')}
-        </p>
-      )}
-
       {route && (
         <>
           <div className="grid compact" style={{marginTop: 18}}>

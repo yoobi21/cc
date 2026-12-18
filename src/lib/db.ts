@@ -65,7 +65,7 @@ async function seed() {
       {
         id: 'v1',
         owner: 'u2',
-        name: 'Porsche 911 Turbo S',
+        name: '(Demo)',
         year: 2025,
         plate: 'B 911 IAN',
         vin: 'WP0ZZZ99ZRS123456',
@@ -77,7 +77,7 @@ async function seed() {
       {
         id: 'v2',
         owner: 'u2',
-        name: 'Bentley Continental GT',
+        name: '(Demo)',
         year: 2024,
         plate: 'B 1 CVY',
         vin: 'SCBCE63W9RC654321',
@@ -102,14 +102,10 @@ async function seed() {
     models: [
       {
         id: 'm1',
-        name: 'Concept Car',
-        url: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb',
+        name: 'Toyota Calya',
+        url: 'https://raw.githubusercontent.com/yoobi21/3d-models-car/main/tcalya.glb',
       },
-      {
-        id: 'm2',
-        name: 'Toy Car',
-        url: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb',
-      },
+      
     ],
   };
 }

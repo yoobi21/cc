@@ -68,9 +68,9 @@ const handle = async ({
       db.vehicles.push({
         id: newId(),
         owner: user.id,
-        name: 'Porsche 911 Turbo S (Demo)',
+        name: 'Toyota Calya (Demo)',
         year: 2025,
-        plate: `DEMO ${Math.floor(1000 + Math.random() * 9000)}`,
+        plate: `K ${Math.floor(1000 + Math.random() * 9000)} FOUR`,
         vin: randomVin(),
         odo: 12000,
         status: 'active',
