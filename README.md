@@ -1,4 +1,4 @@
-# Project Title
+# Judul
 
 Convey Connects - Connects vehicle into website
 
@@ -14,7 +14,7 @@ Convey Connects - Connects vehicle into website
 | RAIHAN AL - AYYUBI | 24131310114 |
 
 
-## Description
+## Deskripsi 
 
 Website untuk pengguna kendaraan yang ingin melacak kendaraannya secara real time, performa, lokasi, juga perawatan sehingga pengguna tidak perlu mengecek komponen fisiknya untuk mengetahui masalah dari kendaraannya. 
 * Memiliki fitur utama diantaranya: 
