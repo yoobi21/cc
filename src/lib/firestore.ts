@@ -53,9 +53,11 @@ async function fetchToken(a: Account): Promise<string> {
       exp: now + 3600,
     }),
   );
-  const der = Uint8Array.from(atob(a.private_key.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '')), (c) =>
-    c.charCodeAt(0),
-  );
+  const cleanKey = a.private_key
+    .replace(/\\n/g, '\n')
+    .replace(/-----[^-]+-----/g, '')
+    .replace(/[^A-Za-z0-9+/=]/g, '');
+  const der = Uint8Array.from(atob(cleanKey), (c) => c.charCodeAt(0));
   const key = await crypto.subtle.importKey(
     'pkcs8',
     der,
@@ -77,11 +79,17 @@ async function fetchToken(a: Account): Promise<string> {
       assertion: `${header}.${claims}.${base64Url(signature)}`,
     }),
   });
-  if (!res.ok) throw new Error(`Firebase login failed (${res.status}): ${await res.text()}`);
+  if (!res.ok) {
+  throw new Error(
+    `Firebase login failed (${res.status}) [key_id=${(a as any).private_key_id}]: ${await res.text()}`,
+  );
+}
+
   const json: any = await res.json();
   token = {value: json.access_token, expires: now + (json.expires_in ?? 3600)};
   return token.value;
 }
+
 
 // ---------- JSON <-> Firestore value encoding ----------
 const encode = (v: any): any =>

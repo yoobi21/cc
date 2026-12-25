@@ -181,7 +181,7 @@ export function Overview({v, go}: any) {
           <div className="empty mu">{t('nomedia')}</div>
         )}
         <div style={{position: 'absolute', left: 20, top: 16, pointerEvents: 'none'}}>
-          <div className="cap gd">{t('showroom')}</div>
+          <div className="cap gd">{t('Showcase')}</div>
           <h2 className="display-lg">{v.name}</h2>
           <span className="mu">
             {v.plate} · {v.year}

@@ -68,7 +68,7 @@ const D: any = {
     mc_brake: 'Brake pads',
     mc_tire: 'Tires',
     mc_cool: 'Coolant',
-    nomedia: 'No 3D model or photo yet. An admin can add one in the Showroom.',
+    nomedia: 'No 3D model or photo yet. An admin can add one in the Showcase.',
     m3d: '3D',
     mphoto: 'Photo',
     pphoto: 'Car photo URL (https)',
@@ -87,7 +87,7 @@ const D: any = {
     s_h: 'h',
     s_m: 'm',
     mload: 'Loading 3D model…',
-    mfail: 'The 3D model could not be loaded. Check the GLB URL in the Showroom.',
+    mfail: 'The 3D model could not be loaded. Check the GLB URL in the Showcase.',
     dragmove: 'Drag to move',
     edithint:
       'Drag the ⠿ handle to move a widget · drag the bottom-right corner to resize · then press Save.',
@@ -115,7 +115,7 @@ const D: any = {
     i_climb:
       'Long steep climbs pushed the engine near its limit: check cooling and oil before a trip like this.',
     i_descend: 'Brakes got very hot on long descents: use engine braking and inspect brake pads.',
-    showroom: 'Showroom 3D',
+    Showcase: 'Showcase 3D',
     mlib: '3D model library',
     mname: 'Model name',
     murl: 'GLB file URL (https)',
@@ -313,7 +313,7 @@ const D: any = {
     mc_brake: 'Kampas rem',
     mc_tire: 'Ban',
     mc_cool: 'Cairan pendingin',
-    nomedia: 'Belum ada model 3D atau foto. Admin bisa menambahkannya di Showroom.',
+    nomedia: 'Belum ada model 3D atau foto. Admin bisa menambahkannya di Showcase.',
     m3d: '3D',
     mphoto: 'Foto',
     pphoto: 'URL foto mobil (https)',
@@ -332,7 +332,7 @@ const D: any = {
     s_h: 'j',
     s_m: 'm',
     mload: 'Memuat model 3D…',
-    mfail: 'Model 3D gagal dimuat. Periksa URL GLB di Showroom.',
+    mfail: 'Model 3D gagal dimuat. Periksa URL GLB di Showcase.',
     dragmove: 'Geser untuk memindahkan',
     edithint:
       'Seret ikon ⠿ untuk memindahkan kartu · tarik sudut kanan bawah untuk mengubah ukuran · lalu tekan Simpan.',
@@ -360,7 +360,7 @@ const D: any = {
     i_climb:
       'Tanjakan panjang membuat mesin mendekati batas: periksa pendingin dan oli sebelum perjalanan seperti ini.',
     i_descend: 'Rem sangat panas di turunan panjang: gunakan engine brake dan periksa kampas rem.',
-    showroom: 'Showroom 3D',
+    Showcase: 'Showcase 3D',
     mlib: 'Pustaka model 3D',
     mname: 'Nama model',
     murl: 'URL file GLB (https)',

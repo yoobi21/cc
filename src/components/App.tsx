@@ -18,7 +18,7 @@ import {Vehicles} from './Vehicles';
 const NAV = [
   ['overview', 'performance', 'drive'],
   ['maintenance', 'documents'],
-  ['showroom', 'vehicles'],
+  ['Showcase', 'vehicles'],
 ];
 
 const store = {
@@ -279,7 +279,7 @@ export default function App() {
         {tab === 'drive' && <Drive v={v} />}
         {tab === 'maintenance' && <Maintenance v={v} go={setTab} />}
         {tab === 'documents' && <Documents v={v} />}
-        {tab === 'showroom' && <Showroom v={v} me={me} reload={reload} />}
+        {tab === 'Showcase' && <Showroom v={v} me={me} reload={reload} />}
         {tab === 'vehicles' && (
           <Vehicles
             me={me}

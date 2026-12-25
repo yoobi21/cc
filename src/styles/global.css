@@ -14,7 +14,7 @@
   --bd: rgba(255, 255, 255, 0.09); /* borders and dividers */
   --tx: #f2eee6; /* main text */
   --mu: #8b8f99; /* secondary text */
-  --gd: #cdb27a; /* accent (champagne gold) */
+  --gd: #3BE2FF; /* accent (champagne gold) */
   --ok: #7fb69a;
   --wn: #e0b65c;
   --cr: #d9706a;
@@ -31,13 +31,13 @@
   color-scheme: dark;
 }
 :root[data-theme='light'] {
-  --bg: #f6f3ec;
+  --bg: #fafafa;
   --sf: rgba(0, 0, 0, 0.035);
   --sf2: #ffffff;
   --bd: rgba(0, 0, 0, 0.1);
   --tx: #1a1a1c;
   --mu: #6b6f78;
-  --gd: #8e7233;
+  --gd: #23ccf7;
   --ok: #2f7d5b;
   --wn: #a87a14;
   --cr: #b2433d;

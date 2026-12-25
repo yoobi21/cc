@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" fill="none">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4c8cf"/><stop offset=".55" stop-color="#7d838d"/><stop offset="1" stop-color="#3b3f47"/></linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ebef"/><stop offset="1" stop-color="#8f959f"/></linearGradient>
+    <radialGradient id="floor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="800" cy="738" rx="650" ry="40" fill="url(#floor)"/>
+  <rect x="255" y="500" width="150" height="230" rx="42" fill="#15171c"/>
+  <rect x="1195" y="500" width="150" height="230" rx="42" fill="#15171c"/>
+  <path d="M215 590C215 440 380 395 560 372H1040C1220 395 1385 440 1385 590V705H215Z" fill="url(#body)"/>
+  <path d="M410 372C520 255 655 215 800 215S1080 255 1190 372Z" fill="url(#hood)"/>
+  <path d="M515 350C600 255 700 232 800 232S1000 255 1085 350Z" fill="#171a20"/>
+  <path d="M575 340C640 272 715 252 800 252S960 272 1025 340Z" fill="#252932"/>
+  <path d="M320 480C420 448 520 446 610 462L588 492C505 482 420 488 335 515Z" fill="#f2f4f7"/>
+  <path d="M1280 480C1180 448 1080 446 990 462L1012 492C1095 482 1180 488 1265 515Z" fill="#f2f4f7"/>
+  <path d="M470 648H1130L1080 705H520Z" fill="#14161b"/>
+  <path d="M690 548h220" stroke="#eceef2" stroke-width="5" stroke-linecap="round"/>
+  <text x="800" y="782" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#9aa0aa">PLACEHOLDER · replace with public/images/hero-car.png</text>
+</svg>

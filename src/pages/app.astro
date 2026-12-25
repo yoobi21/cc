@@ -1,0 +1,33 @@
+---
+export const prerender = true; // static shell; all data comes from /api
+import App from '../components/App';
+import {BRAND} from '../config/brand';
+import '../styles/global.css';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- viewport-fit=cover lets the layout use the full screen on phones with a notch -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{BRAND.name}</title>
+    <meta name="theme-color" content="#0A0A0B" />
+
+    <!-- FAVICON and app icons: replace the files in /public (same file names) -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- FONTS: change the families here, then update --font-display / --font-body in src/styles/global.css -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap"
+    />
+  </head>
+  <body>
+    <App client:only="react" />
+  </body>
+</html>
