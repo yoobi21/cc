@@ -1,8 +1,20 @@
-# Project Title
+# Judul
 
-Convey Connects - Connects vehicle into our heart
+Convey Connects - Connects vehicle into website
 
-## Description
+* Kelompok 4
+  
+| Nama | Nim |
+| --- | --- |
+| CUCUMU INDAH AMUMPUNI PITALENTI WIDODO| 24131310022 |
+| FHESA DWI SALSABILA | 24131310047 |
+| AMALIA IKHSANI | 24131310160 |
+|DINAR HAFIDZAH MAESYARAH | 24131310033 |
+| JEFRI RAMADHAN | 24131310058 |
+| RAIHAN AL - AYYUBI | 24131310114 |
+
+
+## Deskripsi 
 
 Website untuk pengguna kendaraan yang ingin melacak kendaraannya secara real time, performa, lokasi, juga perawatan sehingga pengguna tidak perlu mengecek komponen fisiknya untuk mengetahui masalah dari kendaraannya. 
 * Memiliki fitur utama diantaranya: 
